@@ -1,0 +1,14 @@
+flowchart LR
+  D["原始数据集<br/>(清洗 / 去重 / 归一化)"] --> Split{"分层抽样划分"}
+  Split -->|"70%"| Train["训练集"]
+  Split -->|"15%"| Val["验证集<br/>(超参数调优)"]
+  Split -->|"15%"| Test["测试集<br/>(盲测评估)"]
+
+  Train --> Model["本文方法"]
+  Val --> Model
+  Model --> Eval["统一评估指标<br/>(F1 / Precision / Latency)"]
+
+  Test --> Eval
+  Base["主流基线模型<br/>(Baseline 1/2/3)"] --> Eval
+  Ablation["消融变体<br/>(去除模块 A / B)"] --> Eval
+  Eval --> Out["统计显著性检验与可视化分析"]

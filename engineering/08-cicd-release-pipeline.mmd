@@ -1,0 +1,8 @@
+flowchart LR
+  Commit["Git Push / PR"] --> CI["CI 自动化检查<br/>(Lint + 单测 + 类型检查)"]
+  CI --> Build["构建 Docker 镜像<br/>推送制品库"]
+  Build --> Stage["预发环境回归测试"]
+  Stage --> Canary["生产灰度发布<br/>(5% -> 20% 流量)"]
+  Canary --> Metric{"核心指标监控<br/>(错误率 / P99延迟)"}
+  Metric -->|"指标正常"| Full["100% 全量发布"]
+  Metric -->|"触发告警"| Rollback["一键秒级回滚"]

@@ -1,0 +1,16 @@
+gantt
+  title 毕业论文研究进度与里程碑安排
+  dateFormat YYYY-MM-DD
+  axisFormat %Y-%m
+
+  section 选题与开题
+  文献调研与问题凝练      :done,    p1, 2026-09-01, 35d
+  开题报告撰写与答辩      :done,    p2, after p1, 25d
+
+  section 方法与实验
+  数据构建与基线复现      :active,  p3, after p2, 40d
+  核心模型设计与消融实验  :         p4, after p3, 50d
+
+  section 撰写与答辩
+  论文初稿撰写与导师修改  :         p5, after p4, 45d
+  查重盲审与最终答辩      :         p6, after p5, 25d

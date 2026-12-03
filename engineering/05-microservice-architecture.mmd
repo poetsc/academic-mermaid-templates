@@ -1,0 +1,32 @@
+flowchart TB
+  subgraph Client["接入层"]
+    Web["Web 管理端"]
+    App["移动端 / 小程序"]
+  end
+
+  subgraph Gateway["网关与安全层"]
+    GW["API Gateway<br/>(鉴权 / 限流 / 路由)"]
+  end
+
+  subgraph Service["核心业务服务层"]
+    UserSvc["用户与权限服务"]
+    OrderSvc["订单核心服务"]
+    PaySvc["支付结算服务"]
+    NotifySvc["异步通知服务"]
+  end
+
+  subgraph Storage["数据与消息层"]
+    DB[("MySQL 主从库")]
+    Redis[("Redis 缓存与分布式锁")]
+    MQ[["消息队列 (Kafka / RabbitMQ)"]]
+  end
+
+  Web --> GW
+  App --> GW
+  GW --> UserSvc
+  GW --> OrderSvc
+  OrderSvc --> PaySvc
+  OrderSvc --> Redis
+  OrderSvc --> DB
+  PaySvc --> MQ
+  MQ --> NotifySvc
