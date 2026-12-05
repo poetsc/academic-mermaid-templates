@@ -2,7 +2,9 @@
 
 > 告别 Word / PPT 手动拉框改一个字全歪！精选 **10 套开箱即用的学术开题与工程架构 Mermaid 模板**，支持直接复制到 GitHub / 掘金 / Notion / 本地 Markdown 渲染，或在线一键换配色、免登录无水印导出高清 PNG / SVG / Word。
 
-👉 **在线可视化编辑 / 切换学术配色 / 无水印导出 Word & SVG**：[在 图搭子 Diagramate 中打开编辑器](https://diagramate.cn/editor?utm_source=github&utm_medium=readme&utm_campaign=academic-mermaid-templates)
+🚀 **免登录在线预览与高清导出（GitHub Pages 纯前端本地运行）**：[打开 10 套模板在线预览工具](https://poetsc.github.io/academic-mermaid-templates/)（支持切换 4 套学术/工程配色、实时改代码、一键导出 SVG & 2x 白底 PNG）
+
+👉 **需要可视化拖拽排版 / Word 导出**：[在 图搭子 Diagramate 中打开编辑器](https://diagramate.cn/editor?utm_source=github&utm_medium=readme&utm_campaign=academic-mermaid-templates)
 
 国内访问较慢可使用 Gitee 镜像仓库：https://gitee.com/sammiller/academic-mermaid-templates
 

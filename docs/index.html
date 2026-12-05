@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学术论文与工程架构 Mermaid 模板库 — 在线预览与高清导出</title>
+  <meta name="description" content="10 套开箱即用的学术开题技术路线图、消融实验、微服务架构、时序图、ER图与 RAG 架构 Mermaid 模板。支持浏览器本地实时预览、切换学术清爽配色、一键复制源码与无水印导出高清 SVG / PNG。" />
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-alt: #f3f4f6;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #047857;
+      --danger: #b91c1c;
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #9ca3af;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+      border-color: #1e40af;
+    }
+
+    .btn-subtle {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-subtle:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 260px minmax(300px, 1fr) minmax(380px, 1.35fr);
+      min-height: 0;
+    }
+
+    @media (max-width: 1080px) {
+      main {
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: auto auto;
+      }
+      .preview-pane {
+        grid-column: 1 / -1;
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        max-height: 240px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 14px 12px;
+      overflow-y: auto;
+    }
+
+    .group-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 12px 8px 6px;
+    }
+
+    .group-title:first-child {
+      margin-top: 2px;
+    }
+
+    .tpl-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tpl-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tpl-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .tpl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .tpl-btn .tpl-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tpl-btn.active .tpl-name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tpl-btn .tpl-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .pane-bar {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fcfcfd;
+      flex-wrap: wrap;
+    }
+
+    .pane-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-select {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    #code-editor {
+      flex: 1;
+      width: 100%;
+      min-height: 360px;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #ffffff;
+      tab-size: 2;
+    }
+
+    .status-bar {
+      padding: 7px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fcfcfd;
+      gap: 8px;
+    }
+
+    .status-ok { color: var(--success); }
+    .status-err { color: var(--danger); }
+
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #ffffff;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      overflow: auto;
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background-color: #ffffff;
+      background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    #preview-stage {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transform-origin: top center;
+      transition: transform 0.12s ease;
+      max-width: 100%;
+    }
+
+    #preview-stage svg {
+      display: block;
+      max-width: none;
+      height: auto;
+    }
+
+    .error-box {
+      max-width: 520px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-val {
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 40px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Academic &amp; Engineering Mermaid 模板库</h1>
+      <span>10 套学术开题与研发架构模板 · 浏览器本地渲染 · 免费无水印导出</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btn-copy" type="button">复制 Mermaid 源码</button>
+      <button class="btn" id="btn-svg" type="button">导出 SVG</button>
+      <button class="btn btn-primary" id="btn-png" type="button">导出 2x 高清 PNG</button>
+      <a class="btn btn-subtle" href="https://github.com/poetsc/academic-mermaid-templates" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-subtle" href="https://gitee.com/sammiller/academic-mermaid-templates" target="_blank" rel="noopener">Gitee 镜像</a>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar" aria-label="模板列表">
+      <div class="group-title">学术论文与开题报告 (4)</div>
+      <ul class="tpl-list" id="list-academic"></ul>
+
+      <div class="group-title">研发架构与工程文档 (6)</div>
+      <ul class="tpl-list" id="list-engineering"></ul>
+    </aside>
+
+    <section class="editor-pane" aria-label="Mermaid 代码编辑区">
+      <div class="pane-bar">
+        <span class="pane-title" id="active-file-label">academic/01-thesis-tech-roadmap.mmd</span>
+        <button class="btn btn-subtle" id="btn-reset" type="button" style="padding: 3px 8px; font-size: 12px;">恢复模板默认</button>
+      </div>
+      <textarea id="code-editor" spellcheck="false" aria-label="Mermaid 源码"></textarea>
+      <div class="status-bar">
+        <span id="render-status" class="status-ok">正在初始化 Mermaid 渲染引擎…</span>
+        <span>纯前端本地渲染，内容不会上传服务器</span>
+      </div>
+    </section>
+
+    <section class="preview-pane" aria-label="实时画布预览区">
+      <div class="pane-bar">
+        <div class="pane-title">
+          <span>实时预览（点阵白板）</span>
+          <label for="theme-select" style="font-weight: 400; margin-left: 6px;">配色：</label>
+          <select id="theme-select" class="theme-select">
+            <option value="academic-blue">清华学术蓝（默认）</option>
+            <option value="minimal-gray">极简黑白灰（打印友好）</option>
+            <option value="morandi-green">莫兰迪绿（实验分析）</option>
+            <option value="engineering-warm">工程暖橙（系统架构）</option>
+          </select>
+        </div>
+        <div class="zoom-group">
+          <button class="btn btn-subtle" id="zoom-out" type="button" style="padding: 3px 8px;" aria-label="缩小">−</button>
+          <span class="zoom-val" id="zoom-val">100%</span>
+          <button class="btn btn-subtle" id="zoom-in" type="button" style="padding: 3px 8px;" aria-label="放大">+</button>
+          <button class="btn btn-subtle" id="zoom-reset" type="button" style="padding: 3px 8px; font-size: 12px;">重置</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <div id="preview-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>MIT 开源协议 · 所有模板源文件均可直接用于 GitHub / 掘金 / Notion / 论文文档</span>
+    <span>
+      需要可视化拖拽微调或多格式文档导出？可了解
+      <a href="https://diagramate.cn/editor?utm_source=github_pages&utm_medium=mermaid_gallery" target="_blank" rel="noopener">图搭子 Diagramate</a>
+    </span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const TEMPLATES = [
+      {
+        id: '01-thesis-tech-roadmap',
+        group: 'academic',
+        name: '01 · 开题报告 4 层技术路线图',
+        meta: 'flowchart TB · 硕博开题',
+        file: 'academic/01-thesis-tech-roadmap.mmd',
+        code: `flowchart TB
+  subgraph S1["一、问题提出与文献综述"]
+    A1["行业痛点与研究背景"] --> A2["国内外研究现状梳理"]
+    A2 --> A3["明确研究缺口与核心目标"]
+  end
+
+  subgraph S2["二、核心方法与模型构建"]
+    B1["多源数据采集与预处理"] --> B2["核心特征提取与模块设计"]
+    B2 --> B3["关键算法优化与策略融合"]
+  end
+
+  subgraph S3["三、实验验证与对比分析"]
+    C1["公开基准数据集测试"] --> C2["与主流基线方法对比"]
+    C2 --> C3["消融实验与敏感性分析"]
+  end
+
+  subgraph S4["四、原型实现与研究总结"]
+    D1["原型系统工程落地验证"] --> D2["研究结论与未来工作展望"]
+  end
+
+  S1 --> S2 --> S3 --> S4`
+      },
+      {
+        id: '02-experiment-ablation-flow',
+        group: 'academic',
+        name: '02 · 算法对比与消融实验流程',
+        meta: 'flowchart LR · 实验章节',
+        file: 'academic/02-experiment-ablation-flow.mmd',
+        code: `flowchart LR
+  D["原始数据集<br/>(清洗 / 去重 / 归一化)"] --> Split{"分层抽样划分"}
+  Split -->|"70%"| Train["训练集"]
+  Split -->|"15%"| Val["验证集<br/>(超参数调优)"]
+  Split -->|"15%"| Test["测试集<br/>(盲测评估)"]
+
+  Train --> Model["本文方法"]
+  Val --> Model
+  Model --> Eval["统一评估指标<br/>(F1 / Precision / Latency)"]
+
+  Test --> Eval
+  Base["主流基线模型<br/>(Baseline 1/2/3)"] --> Eval
+  Ablation["消融变体<br/>(去除模块 A / B)"] --> Eval
+  Eval --> Out["统计显著性检验与可视化分析"]`
+      },
+      {
+        id: '03-literature-review-tree',
+        group: 'academic',
+        name: '03 · 文献综述分类演进树',
+        meta: 'flowchart LR · 相关工作',
+        file: 'academic/03-literature-review-tree.mmd',
+        code: `flowchart LR
+  Root["核心研究领域<br/>方法演进分类"] --> M1["一、传统规则与统计方法"]
+  Root --> M2["二、深度学习端到端方法"]
+  Root --> M3["三、大模型与多模态融合"]
+
+  M1 --> M1a["优点：可解释性强、开销低"]
+  M1 --> M1b["局限：依赖人工特征、泛化弱"]
+
+  M2 --> M2a["优点：自动特征提取、精度高"]
+  M2 --> M2b["局限：标注成本高、跨域退化"]
+
+  M3 --> M3a["优点：零样本与上下文推理强"]
+  M3 --> M3b["本文切入点：轻量化推理 + 领域对齐"]`
+      },
+      {
+        id: '04-research-gantt-schedule',
+        group: 'academic',
+        name: '04 · 毕业论文与科研进度甘特图',
+        meta: 'gantt · 开题进度安排',
+        file: 'academic/04-research-gantt-schedule.mmd',
+        code: `gantt
+  title 毕业论文研究进度与里程碑安排
+  dateFormat YYYY-MM-DD
+  axisFormat %Y-%m
+
+  section 选题与开题
+  文献调研与问题凝练      :done,    p1, 2026-09-01, 35d
+  开题报告撰写与答辩      :done,    p2, after p1, 25d
+
+  section 方法与实验
+  数据构建与基线复现      :active,  p3, after p2, 40d
+  核心模型设计与消融实验  :         p4, after p3, 50d
+
+  section 撰写与答辩
+  论文初稿撰写与导师修改  :         p5, after p4, 45d
+  查重盲审与最终答辩      :         p6, after p5, 25d`
+      },
+      {
+        id: '05-microservice-architecture',
+        group: 'engineering',
+        name: '05 · 微服务系统分层架构图',
+        meta: 'flowchart TB · 系统设计',
+        file: 'engineering/05-microservice-architecture.mmd',
+        code: `flowchart TB
+  subgraph Client["接入层"]
+    Web["Web 管理端"]
+    App["移动端 / 小程序"]
+  end
+
+  subgraph Gateway["网关与安全层"]
+    GW["API Gateway<br/>(鉴权 / 限流 / 路由)"]
+  end
+
+  subgraph Service["核心业务服务层"]
+    UserSvc["用户与权限服务"]
+    OrderSvc["订单核心服务"]
+    PaySvc["支付结算服务"]
+    NotifySvc["异步通知服务"]
+  end
+
+  subgraph Storage["数据与消息层"]
+    DB[("MySQL 主从库")]
+    Redis[("Redis 缓存与分布式锁")]
+    MQ[["消息队列 (Kafka / RabbitMQ)"]]
+  end
+
+  Web --> GW
+  App --> GW
+  GW --> UserSvc
+  GW --> OrderSvc
+  OrderSvc --> PaySvc
+  OrderSvc --> Redis
+  OrderSvc --> DB
+  PaySvc --> MQ
+  MQ --> NotifySvc`
+      },
+      {
+        id: '06-order-timeout-sequence',
+        group: 'engineering',
+        name: '06 · 高并发下单与超时取消时序图',
+        meta: 'sequenceDiagram · 交易链路',
+        file: 'engineering/06-order-timeout-sequence.mmd',
+        code: `sequenceDiagram
+  autonumber
+  actor U as 用户
+  participant GW as API网关
+  participant O as 订单服务
+  participant R as Redis
+  participant DB as MySQL
+  participant MQ as 延迟队列
+
+  U->>GW: 提交下单请求
+  GW->>O: 鉴权通过，转发请求
+  O->>R: Lua 原子扣减库存
+  alt 库存不足
+    R-->>O: 返回扣减失败
+    O-->>U: 提示「库存已售罄」
+  else 扣减成功
+    R-->>O: 返回扣减成功
+    O->>DB: 写入待支付订单
+    O->>MQ: 投递 15 分钟延迟消息
+    O-->>U: 返回订单号与支付参数
+  end
+  Note over MQ,O: 超时未支付则自动关单并回补库存`
+      },
+      {
+        id: '07-order-state-machine',
+        group: 'engineering',
+        name: '07 · 订单支付状态机图',
+        meta: 'stateDiagram-v2 · 业务流转',
+        file: 'engineering/07-order-state-machine.mmd',
+        code: `stateDiagram-v2
+  [*] --> 待支付: 创建订单
+  待支付 --> 已支付: 支付回调成功
+  待支付 --> 已关闭: 15分钟超时 / 用户取消
+  已支付 --> 履约中: 审核通过并派单
+  已支付 --> 退款中: 用户申请退款
+  履约中 --> 已完成: 确认收货 / 交付验收
+  退款中 --> 已退款: 退款回调成功
+  已完成 --> [*]
+  已关闭 --> [*]
+  已退款 --> [*]`
+      },
+      {
+        id: '08-cicd-release-pipeline',
+        group: 'engineering',
+        name: '08 · CI/CD 灰度发布流水线',
+        meta: 'flowchart LR · DevOps',
+        file: 'engineering/08-cicd-release-pipeline.mmd',
+        code: `flowchart LR
+  Commit["Git Push / PR"] --> CI["CI 自动化检查<br/>(Lint + 单测 + 类型检查)"]
+  CI --> Build["构建 Docker 镜像<br/>推送制品库"]
+  Build --> Stage["预发环境回归测试"]
+  Stage --> Canary["生产灰度发布<br/>(5% -> 20% 流量)"]
+  Canary --> Metric{"核心指标监控<br/>(错误率 / P99延迟)"}
+  Metric -->|"指标正常"| Full["100% 全量发布"]
+  Metric -->|"触发告警"| Rollback["一键秒级回滚"]`
+      },
+      {
+        id: '09-er-database-schema',
+        group: 'engineering',
+        name: '09 · 核心业务数据库 ER 图',
+        meta: 'erDiagram · 表结构建模',
+        file: 'engineering/09-er-database-schema.mmd',
+        code: `erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o{ ADDRESS : has
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : referenced_in
+    CATEGORY ||--o{ PRODUCT : classifies
+    ORDER ||--o| PAYMENT : paid_by
+
+    USER {
+        bigint id PK
+        varchar phone UK
+        varchar nickname
+        datetime created_at
+    }
+    ADDRESS {
+        bigint id PK
+        bigint user_id FK
+        varchar receiver
+        varchar detail
+    }
+    ORDER {
+        bigint id PK
+        bigint user_id FK
+        varchar status
+        decimal total_amount
+        datetime created_at
+    }
+    ORDER_ITEM {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        int quantity
+        decimal unit_price
+    }
+    PRODUCT {
+        bigint id PK
+        bigint category_id FK
+        varchar sku UK
+        decimal price
+        int stock
+    }
+    CATEGORY {
+        bigint id PK
+        varchar name
+    }
+    PAYMENT {
+        bigint id PK
+        bigint order_id FK
+        varchar channel
+        varchar trade_no UK
+        datetime paid_at
+    }`
+      },
+      {
+        id: '10-rag-llm-architecture',
+        group: 'engineering',
+        name: '10 · RAG 检索增强与大模型架构',
+        meta: 'flowchart TB · AI 工程',
+        file: 'engineering/10-rag-llm-architecture.mmd',
+        code: `flowchart TB
+  subgraph Offline["离线知识库构建（Ingestion Pipeline）"]
+    Doc["原始文档<br/>(PDF / Markdown / HTML)"] --> Parse["版面解析与清洗"]
+    Parse --> Chunk["语义分块<br/>(Chunking + Overlap)"]
+    Chunk --> Emb1["Embedding 向量化"]
+    Emb1 --> VecDB[("向量数据库<br/>+ 倒排索引")]
+  end
+
+  subgraph Online["在线检索与生成（RAG Query Pipeline）"]
+    Q["用户提问"] --> Rewrite["查询改写与意图识别"]
+    Rewrite --> Recall["混合召回<br/>(Vector + BM25)"]
+    VecDB -.-> Recall
+    Recall --> Rerank["重排模型 (Reranker)<br/>Top-K 精选"]
+    Rerank --> Prompt["构造带引用来源的 Prompt"]
+    Prompt --> LLM["大语言模型生成回答"]
+    LLM --> Guard["幻觉与引用核验"]
+    Guard --> Ans["输出答案 + 溯源引用"]
+  end`
+      }
+    ];
+
+    const THEMES = {
+      'academic-blue': {
+        theme: 'base',
+        themeVariables: {
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+          primaryColor: '#eff6ff',
+          primaryTextColor: '#1e3a8a',
+          primaryBorderColor: '#2563eb',
+          lineColor: '#475569',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#f1f5f9',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8'
+        }
+      },
+      'minimal-gray': {
+        theme: 'base',
+        themeVariables: {
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+          primaryColor: '#ffffff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#334155',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#f1f5f9',
+          clusterBkg: '#fafafa',
+          clusterBorder: '#cbd5e1'
+        }
+      },
+      'morandi-green': {
+        theme: 'base',
+        themeVariables: {
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+          primaryColor: '#ecfdf5',
+          primaryTextColor: '#065f46',
+          primaryBorderColor: '#059669',
+          lineColor: '#475569',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#f0fdf4',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#86efac'
+        }
+      },
+      'engineering-warm': {
+        theme: 'base',
+        themeVariables: {
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
+          primaryColor: '#fff7ed',
+          primaryTextColor: '#9a3412',
+          primaryBorderColor: '#ea580c',
+          lineColor: '#475569',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffedd5',
+          clusterBkg: '#fffbeb',
+          clusterBorder: '#fdba74'
+        }
+      }
+    };
+
+    const editor = document.getElementById('code-editor');
+    const stage = document.getElementById('preview-stage');
+    const statusEl = document.getElementById('render-status');
+    const fileLabel = document.getElementById('active-file-label');
+    const themeSelect = document.getElementById('theme-select');
+    const toastEl = document.getElementById('toast');
+    const zoomValEl = document.getElementById('zoom-val');
+
+    let currentTemplate = TEMPLATES[0];
+    let currentSvg = '';
+    let zoom = 1;
+    let renderCounter = 0;
+    let debounceTimer = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function applyZoom() {
+      stage.style.transform = `scale(${zoom})`;
+      zoomValEl.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function initMermaid(themeKey) {
+      const cfg = THEMES[themeKey] || THEMES['academic-blue'];
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: cfg.theme,
+        themeVariables: cfg.themeVariables,
+        flowchart: { htmlLabels: false, curve: 'basis' }
+      });
+    }
+
+    async function renderDiagram() {
+      const code = editor.value.trim();
+      if (!code) {
+        stage.innerHTML = '<div style="color:#6b7280;font-size:13px;">请输入 Mermaid 代码</div>';
+        currentSvg = '';
+        statusEl.textContent = '等待输入';
+        statusEl.className = '';
+        return;
+      }
+
+      try {
+        initMermaid(themeSelect.value);
+        const id = `mmd-svg-${++renderCounter}`;
+        const { svg } = await mermaid.render(id, code);
+        stage.innerHTML = svg;
+        currentSvg = svg;
+        statusEl.textContent = '渲染成功';
+        statusEl.className = 'status-ok';
+      } catch (err) {
+        const message = err?.message || String(err);
+        stage.innerHTML = `<div class="error-box">语法解析失败，请检查括号、引号或中文标点：\n\n${message.replace(/</g, '&lt;')}</div>`;
+        statusEl.textContent = '语法存在错误';
+        statusEl.className = 'status-err';
+      }
+    }
+
+    function selectTemplate(tpl) {
+      currentTemplate = tpl;
+      editor.value = tpl.code;
+      fileLabel.textContent = tpl.file;
+      document.querySelectorAll('.tpl-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === tpl.id);
+      });
+      if (window.location.hash !== `#${tpl.id}`) {
+        history.replaceState(null, '', `#${tpl.id}`);
+      }
+      renderDiagram();
+    }
+
+    function buildSidebar() {
+      const acadList = document.getElementById('list-academic');
+      const engList = document.getElementById('list-engineering');
+      TEMPLATES.forEach(tpl => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tpl-btn';
+        btn.dataset.id = tpl.id;
+        btn.innerHTML = `<span class="tpl-name">${tpl.name}</span><span class="tpl-meta">${tpl.meta}</span>`;
+        btn.addEventListener('click', () => selectTemplate(tpl));
+        li.appendChild(btn);
+        (tpl.group === 'academic' ? acadList : engList).appendChild(li);
+      });
+    }
+
+    function getCleanSvgElement() {
+      const svgEl = stage.querySelector('svg');
+      if (!svgEl) return null;
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+      const rect = svgEl.getBoundingClientRect();
+      const width = Math.ceil(rect.width / zoom) || 800;
+      const height = Math.ceil(rect.height / zoom) || 600;
+      if (!clone.getAttribute('width')) clone.setAttribute('width', String(width));
+      if (!clone.getAttribute('height')) clone.setAttribute('height', String(height));
+      return { clone, width, height };
+    }
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        showToast('已复制 Mermaid 源码到剪贴板');
+      } catch {
+        editor.select();
+        document.execCommand('copy');
+        showToast('已复制 Mermaid 源码');
+      }
+    });
+
+    document.getElementById('btn-svg').addEventListener('click', () => {
+      const data = getCleanSvgElement();
+      if (!data) return showToast('当前没有可导出的图形');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(data.clone);
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentTemplate.id}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${currentTemplate.id}.svg`);
+    });
+
+    document.getElementById('btn-png').addEventListener('click', () => {
+      const data = getCleanSvgElement();
+      if (!data) return showToast('当前没有可导出的图形');
+      const { clone, width, height } = data;
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(clone);
+      const svgBase64 = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2;
+        const pad = 24;
+        const canvas = document.createElement('canvas');
+        canvas.width = (width + pad * 2) * scale;
+        canvas.height = (height + pad * 2) * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, pad, pad, width, height);
+        canvas.toBlob(blob => {
+          if (!blob) return showToast('PNG 导出失败，请改用导出 SVG');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${currentTemplate.id}@2x.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(`已导出 ${currentTemplate.id}@2x.png`);
+        }, 'image/png');
+      };
+      img.onerror = () => {
+        showToast('部分浏览器限制含 HTML 标签的 SVG 转 PNG，建议直接导出 SVG');
+      };
+      img.src = svgBase64;
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      editor.value = currentTemplate.code;
+      renderDiagram();
+      showToast('已恢复模板默认代码');
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      zoom = Math.min(2, +(zoom + 0.1).toFixed(1));
+      applyZoom();
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      zoom = Math.max(0.5, +(zoom - 0.1).toFixed(1));
+      applyZoom();
+    });
+    document.getElementById('zoom-reset').addEventListener('click', () => {
+      zoom = 1;
+      applyZoom();
+    });
+
+    themeSelect.addEventListener('change', renderDiagram);
+    editor.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(renderDiagram, 260);
+    });
+
+    buildSidebar();
+    const initialHash = window.location.hash.replace(/^#/, '');
+    const matched = TEMPLATES.find(t => t.id === initialHash) || TEMPLATES[0];
+    selectTemplate(matched);
+  </script>
+</body>
+</html>
