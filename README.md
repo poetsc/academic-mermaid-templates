@@ -1,8 +1,10 @@
 # Academic & Engineering Mermaid Templates（学术论文与研发架构 Mermaid 模板库）
 
-> 告别 Word / PPT 手动拉框改一个字全歪！精选 **8 套开箱即用的学术开题与工程架构 Mermaid 模板**，支持直接复制到 GitHub / 掘金 / Notion / 本地 Markdown 渲染，或在线一键换配色、免登录无水印导出高清 PNG / SVG / Word。
+> 告别 Word / PPT 手动拉框改一个字全歪！精选 **10 套开箱即用的学术开题与工程架构 Mermaid 模板**，支持直接复制到 GitHub / 掘金 / Notion / 本地 Markdown 渲染，或在线一键换配色、免登录无水印导出高清 PNG / SVG / Word。
 
 👉 **在线可视化编辑 / 切换学术配色 / 无水印导出 Word & SVG**：[在 图搭子 Diagramate 中打开编辑器](https://diagramate.cn/editor?utm_source=github&utm_medium=readme&utm_campaign=academic-mermaid-templates)
+
+国内访问较慢可使用 Gitee 镜像仓库：https://gitee.com/sammiller/academic-mermaid-templates
 
 ---
 
@@ -19,6 +21,8 @@
 6. [06 - 高并发下单与超时取消时序图](#6-高并发下单与超时取消时序图--order--timeout-sequence)（`engineering/06-order-timeout-sequence.mmd`）
 7. [07 - 订单支付状态机图](#7-订单支付状态机图--order-payment-state-machine)（`engineering/07-order-state-machine.mmd`）
 8. [08 - CI/CD 灰度发布流水线](#8-cicd-灰度发布流水线--cicd-canary-release-pipeline)（`engineering/08-cicd-release-pipeline.mmd`）
+9. [09 - 核心业务数据库 ER 实体关系图](#9-核心业务数据库-er-实体关系图--database-er-diagram)（`engineering/09-er-database-schema.mmd`）
+10. [10 - RAG 检索增强与大模型系统架构图](#10-rag-检索增强与大模型系统架构图--rag--llm-pipeline)（`engineering/10-rag-llm-architecture.mmd`）
 
 ---
 
@@ -262,6 +266,76 @@ flowchart LR
   Canary --> Metric{"核心指标监控<br/>(错误率 / P99延迟)"}
   Metric -->|"指标正常"| Full["100% 全量发布"]
   Metric -->|"触发告警"| Rollback["一键秒级回滚"]
+```
+
+---
+
+## 9. 核心业务数据库 ER 实体关系图 / Database ER Diagram
+
+适合毕业设计数据库章节、后端表结构评审与系统设计文档，完整呈现实体、主外键与一对多关系。
+
+- 源文件：[`engineering/09-er-database-schema.mmd`](./engineering/09-er-database-schema.mmd)
+- 在线美化与无水印导出：[在 图搭子 中编辑此模板](https://diagramate.cn/editor?utm_source=github&utm_medium=readme&utm_campaign=academic-mermaid-templates)
+
+```mermaid
+erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o{ ADDRESS : has
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : referenced_in
+    CATEGORY ||--o{ PRODUCT : classifies
+    ORDER ||--o| PAYMENT : paid_by
+
+    USER {
+        bigint id PK
+        varchar phone UK
+        varchar nickname
+        datetime created_at
+    }
+    ORDER {
+        bigint id PK
+        bigint user_id FK
+        varchar status
+        decimal total_amount
+        datetime created_at
+    }
+    PRODUCT {
+        bigint id PK
+        bigint category_id FK
+        varchar sku UK
+        decimal price
+        int stock
+    }
+```
+
+---
+
+## 10. RAG 检索增强与大模型系统架构图 / RAG & LLM Pipeline
+
+适合大模型应用论文、AI 工程架构方案与技术评审，清晰拆分离线知识库构建与在线混合召回/重排/核验链路。
+
+- 源文件：[`engineering/10-rag-llm-architecture.mmd`](./engineering/10-rag-llm-architecture.mmd)
+- 在线美化与无水印导出：[在 图搭子 中编辑此模板](https://diagramate.cn/editor?utm_source=github&utm_medium=readme&utm_campaign=academic-mermaid-templates)
+
+```mermaid
+flowchart TB
+  subgraph Offline["离线知识库构建（Ingestion Pipeline）"]
+    Doc["原始文档<br/>(PDF / Markdown / HTML)"] --> Parse["版面解析与清洗"]
+    Parse --> Chunk["语义分块<br/>(Chunking + Overlap)"]
+    Chunk --> Emb1["Embedding 向量化"]
+    Emb1 --> VecDB[("向量数据库<br/>+ 倒排索引")]
+  end
+
+  subgraph Online["在线检索与生成（RAG Query Pipeline）"]
+    Q["用户提问"] --> Rewrite["查询改写与意图识别"]
+    Rewrite --> Recall["混合召回<br/>(Vector + BM25)"]
+    VecDB -.-> Recall
+    Recall --> Rerank["重排模型 (Reranker)<br/>Top-K 精选"]
+    Rerank --> Prompt["构造带引用来源的 Prompt"]
+    Prompt --> LLM["大语言模型生成回答"]
+    LLM --> Guard["幻觉与引用核验"]
+    Guard --> Ans["输出答案 + 溯源引用"]
+  end
 ```
 
 

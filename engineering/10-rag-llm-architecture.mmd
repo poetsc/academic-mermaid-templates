@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Offline["离线知识库构建（Ingestion Pipeline）"]
+    Doc["原始文档<br/>(PDF / Markdown / HTML)"] --> Parse["版面解析与清洗"]
+    Parse --> Chunk["语义分块<br/>(Chunking + Overlap)"]
+    Chunk --> Emb1["Embedding 向量化"]
+    Emb1 --> VecDB[("向量数据库<br/>+ 倒排索引")]
+  end
+
+  subgraph Online["在线检索与生成（RAG Query Pipeline）"]
+    Q["用户提问"] --> Rewrite["查询改写与意图识别"]
+    Rewrite --> Recall["混合召回<br/>(Vector + BM25)"]
+    VecDB -.-> Recall
+    Recall --> Rerank["重排模型 (Reranker)<br/>Top-K 精选"]
+    Rerank --> Prompt["构造带引用来源的 Prompt"]
+    Prompt --> LLM["大语言模型生成回答"]
+    LLM --> Guard["幻觉与引用核验"]
+    Guard --> Ans["输出答案 + 溯源引用"]
+  end
